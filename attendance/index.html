@@ -3,391 +3,144 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11120f">
 <title>CupX Attendance | CupX Corporation</title>
-<link rel="icon" type="image/png" href="./favicon.png">
-  
-<meta name="description" content="CupX Attendance system built by CupX Corporation." />
-
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="description" content="A simple attendance record tool by CupX Corporation.">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-body{
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:#0f172a;
-  color:#e5e7eb;
-  display:flex;
-  flex-direction:column;
-  min-height:100vh;
-}
-
-/* HEADER */
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:16px 24px;
-  background:#020617;
-}
-header h1{margin:0;font-size:22px;}
-header a{
-  color:#38bdf8;
-  text-decoration:none;
-  font-size:14px;
-}
-
-/* MAIN */
-main{
-  flex:1;
-  padding:60px 16px;
-  display:flex;
-  justify-content:center;
-}
-
-.container{
-  width:100%;
-  max-width:1050px;
-}
-
-/* TITLE */
-.section-title{
-  text-align:center;
-  font-size:28px;
-  margin-bottom:6px;
-}
-.subtitle{
-  text-align:center;
-  opacity:0.8;
-  margin-bottom:35px;
-}
-
-/* FORM */
-.form-box{
-  background:#020617;
-  padding:20px;
-  border-radius:12px;
-  margin-bottom:25px;
-  box-shadow:0 15px 40px rgba(0,0,0,0.5);
-}
-
-input,select,button{
-  width:100%;
-  padding:12px;
-  margin-bottom:14px;
-  border-radius:8px;
-  border:none;
-  font-size:14px;
-  box-sizing:border-box;
-}
-
-input,select{
-  background:#e5e7eb;
-  color:#020617;
-}
-
-button{
-  background:#38bdf8;
-  color:#020617;
-  font-weight:bold;
-  cursor:pointer;
-}
-button:hover{opacity:0.9;}
-
-.action-row{
-  display:flex;
-  gap:12px;
-  margin-bottom:20px;
-  flex-wrap:wrap;
-}
-.action-row button{
-  flex:1 1 30%;
-  min-width:120px;
-}
-
-/* TABLE WRAPPER FOR MOBILE SCROLL */
-.table-scroll{
-  overflow-x:auto;
-  -webkit-overflow-scrolling:touch;
-  border-radius:12px;
-  background:#020617;
-}
-
-table{
-  width:100%;
-  min-width:750px; /* forces horizontal scroll on mobile */
-  border-collapse:collapse;
-}
-
-th{
-  background:#0f172a;
-  font-weight:bold;
-}
-
-th,td{
-  padding:14px;
-  border-bottom:1px solid #1e293b;
-  text-align:center;
-  white-space:nowrap;
-}
-
-.present{color:#22c55e;font-weight:bold;}
-.absent{color:#ef4444;font-weight:bold;}
-
-.delete-btn{
-  background:#ef4444;
-  color:white;
-  padding:6px 10px;
-  border-radius:6px;
-  font-size:12px;
-  cursor:pointer;
-}
-
-/* FOOTER */
-footer{
-  text-align:center;
-  padding:20px;
-  font-size:13px;
-  background:#020617;
-  opacity:0.8;
-  margin-top:auto;
-}
+:root{--ink:#11120f;--muted:#696b65;--paper:#f8f8f5;--white:#fff;--line:#e8e9e3;--green:#42d045;--blue:#76d0fa;--peach:#fbc494;--yellow:#fdfa4a;--red:#d84b42;--shadow:0 18px 55px rgba(25,29,20,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}
+.site-header{height:76px;padding:0 max(24px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(248,248,245,.94);position:relative}.site-header:after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--green) 0 25%,var(--blue) 25% 50%,var(--peach) 50% 75%,var(--yellow) 75%)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.5px}.brand-mark{width:38px;height:38px;display:block;object-fit:contain;border-radius:10px}.brand small{display:block;margin-top:2px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.8px}
+.back-link{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#41433d;font-size:13px;font-weight:700;transition:.2s}.back-link:hover{border-color:var(--ink);transform:translateY(-1px)}
+main{width:min(1120px,calc(100% - 40px));margin:0 auto;flex:1;padding:54px 0 76px}
+.page-intro{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:30px;padding:25px 28px;border:1px solid #e6e7df;border-radius:24px;background:linear-gradient(112deg,#fff 0%,#fff 62%,#f0faee 100%);position:relative;overflow:hidden}.page-intro:after{content:"";position:absolute;width:190px;height:190px;right:7%;top:-120px;border-radius:50%;border:28px solid rgba(118,208,250,.28);box-shadow:0 0 0 22px rgba(251,196,148,.25),0 0 0 44px rgba(253,250,74,.20);pointer-events:none}.page-intro>div,.page-intro>.intro-tag{position:relative;z-index:1}.eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 12px;color:#55584f;font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.eyebrow:before{content:"";width:22px;height:3px;border-radius:5px;background:var(--green)}
+h1{margin:0;font-size:clamp(34px,5vw,54px);line-height:1;letter-spacing:-2.7px}.intro-copy{max-width:430px;margin:13px 0 0;color:var(--muted);font-size:15px;line-height:1.65}.intro-tag{flex:none;padding:11px 15px;border:1px solid #dfe8dc;border-radius:999px;background:#eff8ec;color:#316d34;font-size:10px;font-weight:800;letter-spacing:.7px}
+.workspace{display:grid;grid-template-columns:330px minmax(0,1fr);gap:20px;align-items:start}.form-panel{background:linear-gradient(160deg,#fff 0%,#fff 75%,#f5fbf3 100%)}.panel{background:var(--white);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}.form-panel{padding:24px;position:sticky;top:20px}
+.panel-heading{display:flex;align-items:center;gap:12px;margin-bottom:22px}.heading-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#eaf8e8;color:#237c2b}.heading-icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.panel-heading h2{margin:0;font-size:17px;letter-spacing:-.4px}.panel-heading p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.field{margin-bottom:15px}.session-details{margin:-3px 0 17px;border:1px solid #e5e9df;border-radius:13px;background:linear-gradient(110deg,#f4fbf1,#f4faff);overflow:hidden}.session-details summary{display:flex;align-items:center;gap:10px;padding:12px;list-style:none;cursor:pointer;user-select:none}.session-details summary::-webkit-details-marker{display:none}.session-summary-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:var(--yellow);color:#333;font-size:14px}.session-details summary strong{display:block;font-size:12px}.session-details summary small{display:block;margin-top:2px;color:var(--muted);font-size:10px}.session-chevron{margin-left:auto;color:#686d62;font-size:18px;transition:transform .2s}.session-details[open] .session-chevron{transform:rotate(180deg)}.session-field{padding:0 12px 12px;margin:0}.session-field label em{margin-left:5px;color:#92958b;font-style:normal;font-size:9px;letter-spacing:.5px}.session-details[open]{border-color:#b9dfb7}.field label{display:block;margin-bottom:7px;color:#55584f;font-size:11px;font-weight:800;letter-spacing:.35px}.field input,.field select{width:100%;height:46px;padding:0 13px;border:1px solid #e2e4dc;border-radius:11px;outline:none;background:#fbfcf9;color:var(--ink);font-size:13px;transition:.2s}.field input::placeholder{color:#a1a39a}.field input:focus,.field select:focus{border-color:#75c978;box-shadow:0 0 0 3px rgba(66,208,69,.12);background:#fff}
+.primary-btn{width:100%;height:48px;border:0;border-radius:12px;background:linear-gradient(100deg,#11120f,#293c2b);color:#fff;font-size:13px;font-weight:800;transition:.2s;box-shadow:0 7px 16px rgba(17,18,15,.12)}.primary-btn span{color:var(--green);margin-left:6px}.primary-btn:hover{background:#292c25;transform:translateY(-1px)}.form-note{margin:14px 0 0;color:#85877e;font-size:11px;line-height:1.5}
+.records-panel{padding:24px;min-width:0;background:linear-gradient(145deg,#fff 0%,#fff 82%,#fff9ef 100%)}.records-top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}.records-title h2{margin:0;font-size:19px;letter-spacing:-.6px}.records-title p{margin:5px 0 0;color:var(--muted);font-size:12px}.count-pill{padding:7px 10px;border-radius:999px;background:#f0f1eb;color:#55584f;font-size:11px;font-weight:800;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}.stat{padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:#fcfcfa;position:relative;overflow:hidden}.stat:after{content:"";position:absolute;right:-15px;top:-18px;width:54px;height:54px;border-radius:50%;background:rgba(118,208,250,.16)}.stat:nth-child(2):after{background:rgba(66,208,69,.16)}.stat:nth-child(3):after{background:rgba(251,196,148,.24)}.stat-label{color:var(--muted);font-size:10px;font-weight:700}.stat-value{display:block;margin-top:5px;font-size:23px;font-weight:800;letter-spacing:-1px}.present-stat .stat-value{color:#279b35}.absent-stat .stat-value{color:var(--red)}
+.action-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;padding:9px;border:1px solid #eceee7;border-radius:13px;background:#fafbf8}.action-btn{min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#34362f;font-size:11px;font-weight:800;transition:.2s}.action-btn:hover{border-color:#bfc4b8;background:#fafbf8}.export-excel{background:#eff8ec;border-color:#dcefd9;color:#267b2c}.export-pdf{background:#edf7fc;border-color:#d8edf8;color:#286b8c}.clear{margin-left:auto;color:#a43e36}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px}table{width:100%;min-width:620px;border-collapse:collapse}thead{background:#f6f7f2}th{padding:13px 12px;color:#696b63;text-align:left;font-size:10px;font-weight:800;letter-spacing:.65px;text-transform:uppercase}td{padding:13px 12px;border-top:1px solid #eff0eb;color:#34362f;text-align:left;font-size:12px;white-space:nowrap}tbody tr:hover{background:#fcfdf9}td:first-child,th:first-child{padding-left:16px;width:55px}
+.status{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:999px;font-size:10px;font-weight:800}.status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.status.present{background:#edf8ed;color:#278b32}.status.absent{background:#fff0ee;color:#c4473d}.delete-btn{border:0;background:transparent;color:#9a625e;font-size:11px;font-weight:800;padding:6px 4px}.delete-btn:hover{color:#c0392b;text-decoration:underline}
+.empty-state{padding:42px 18px;text-align:center}.empty-icon{width:48px;height:48px;margin:0 auto 13px;display:grid;place-items:center;border-radius:16px;background:#f0f4eb;color:#63745d}.empty-icon svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.empty-state strong{display:block;font-size:13px}.empty-state p{margin:6px 0 0;color:var(--muted);font-size:11px}
+footer{padding:22px 20px;border-top:1px solid var(--line);color:#777970;text-align:center;font-size:11px;background:linear-gradient(90deg,rgba(66,208,69,.07),rgba(118,208,250,.08),rgba(251,196,148,.09),rgba(253,250,74,.09))}footer strong{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;z-index:10;transform:translate(-50%,15px);padding:11px 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 10px 30px rgba(0,0,0,.18)}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){main{padding-top:40px}.workspace{grid-template-columns:1fr}.form-panel{position:static}.form-panel form{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.form-panel .panel-heading,.form-panel .form-note,.form-panel .primary-btn{grid-column:1/-1}}
+@media(max-width:560px){.page-intro{padding:21px 19px}.page-intro:after{right:-35px;top:-130px}.site-header{height:66px;padding:0 17px}.brand{font-size:14px}.back-link{padding:9px 11px;font-size:11px}main{width:calc(100% - 28px);padding:34px 0 48px}.page-intro{display:block;margin-bottom:22px}h1{font-size:39px;letter-spacing:-2px}.intro-copy{font-size:13px}.intro-tag{display:inline-flex;margin-top:15px}.form-panel,.records-panel{padding:18px;border-radius:18px}.form-panel form{display:block}.stats{gap:7px}.stat{padding:11px 9px}.stat-value{font-size:20px}.action-btn{flex:1 1 auto}.action-btn.clear{margin-left:0}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <h1>CupX Attendance</h1>
-  <a href="/tools/">← Back to Tools</a>
+<header class="site-header">
+  <a class="brand" href="https://cupx.in/" aria-label="CupX home"><img class="brand-mark" src="https://cupx.in/favicon.svg" alt="CupX"><span>CupX <small>TOOLS / ATTENDANCE</small></span></a>
+  <a class="back-link" href="/"><span aria-hidden="true">←</span> Back to Tools</a>
 </header>
-
 <main>
-<div class="container">
-
-<h2 class="section-title">Attendance System</h2>
-<p class="subtitle">Simple attendance record tool by CupX Corporation</p>
-
-<div class="form-box">
-  <input type="text" id="sessionName" placeholder="Attendance Session Name">
-  <input type="text" id="name" placeholder="Student Name">
-  <input type="text" id="roll" placeholder="Roll Number">
-  <select id="status">
-    <option value="Present">Present</option>
-    <option value="Absent">Absent</option>
-  </select>
-  <button onclick="addAttendance()">Add Record</button>
-</div>
-
-<div class="action-row">
-  <button onclick="exportExcel()">Export Excel</button>
-  <button onclick="exportPDF()">Export PDF</button>
-  <button onclick="clearAll()">Clear All</button>
-</div>
-
-<div class="table-scroll">
-<table>
-<thead>
-<tr>
-  <th>Sr. No</th>
-  <th>Name</th>
-  <th>Roll</th>
-  <th>Status</th>
-  <th>Date</th>
-  <th>Action</th>
-</tr>
-</thead>
-<tbody id="records"></tbody>
-</table>
-</div>
-
-</div>
+  <section class="page-intro">
+    <div><p class="eyebrow">A practical classroom utility</p><h1>Attendance, <span style="color:#279b35">kept simple.</span></h1><p class="intro-copy">Create an attendance session, add student records and export a clean report whenever you need it.</p></div>
+    <span class="intro-tag">MADE BY CUPX CORPORATION</span>
+  </section>
+  <section class="workspace">
+    <section class="panel form-panel">
+      <div class="panel-heading"><span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><div><h2>Add a record</h2><p>Enter student details below</p></div></div>
+      <form id="attendanceForm">
+        <details class="session-details"><summary><span class="session-summary-icon">✦</span><span><strong>Session details</strong><small>Set a name for this attendance sheet</small></span><span class="session-chevron">⌄</span></summary><div class="field session-field"><label for="sessionName">SESSION NAME <em>OPTIONAL</em></label><input type="text" id="sessionName" placeholder="e.g. Data Structures · Lecture 04"></div></details>
+        <div class="field"><label for="recordDate">DATE</label><input type="date" id="recordDate" required></div>
+        <div class="field"><label for="name">STUDENT NAME</label><input type="text" id="name" placeholder="Enter full name" autocomplete="name" required></div>
+        <div class="field"><label for="roll">ROLL NUMBER</label><input type="text" id="roll" placeholder="Enter roll number" required></div>
+        <div class="field"><label for="status">ATTENDANCE STATUS</label><select id="status"><option value="Present">Present</option><option value="Absent">Absent</option></select></div>
+        <button class="primary-btn" type="submit">Add to attendance <span>↗</span></button>
+      </form>
+      <p class="form-note">Records are saved locally in this browser. They are not uploaded to a server.</p>
+    </section>
+    <section class="panel records-panel">
+      <div class="records-top"><div class="records-title"><h2>Attendance records</h2><p id="sessionLabel">Your session overview</p></div><span class="count-pill" id="totalCount">0 RECORDS</span></div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><span class="stat-label">Total students</span><strong class="stat-value" id="totalStat">0</strong></div>
+        <div class="stat present-stat"><span class="stat-label">Present</span><strong class="stat-value" id="presentStat">0</strong></div>
+        <div class="stat absent-stat"><span class="stat-label">Absent</span><strong class="stat-value" id="absentStat">0</strong></div>
+      </div>
+      <div class="action-row"><button class="action-btn export-excel" type="button" onclick="exportExcel()">↓ Export Excel</button><button class="action-btn export-pdf" type="button" onclick="exportPDF()">↓ Export PDF</button><button class="action-btn clear" type="button" onclick="clearAll()">Clear records</button></div>
+      <div class="table-scroll">
+        <table><thead><tr><th>Sr.</th><th>Name</th><th>Roll no.</th><th>Status</th><th>Date</th><th>Action</th></tr></thead><tbody id="records"></tbody></table>
+        <div class="empty-state" id="emptyState"><span class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H5V3zM14 3v5h5M8 13h8M8 17h5"/></svg></span><strong>No attendance records yet</strong><p>Add the first student using the form.</p></div>
+      </div>
+    </section>
+  </section>
 </main>
-
-<footer>
-© 2026 CupX Corporation · All rights reserved
-</footer>
-
+<footer>© <span id="year"></span> <strong>CupX Corporation</strong> · All rights reserved · <a href="https://github.com/erfaisal">@erfaisal</a></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-let records=JSON.parse(localStorage.getItem("attendance"))||[];
-
-const nameInput=document.getElementById("name");
-const rollInput=document.getElementById("roll");
-const statusInput=document.getElementById("status");
-
-/* ENTER FLOW */
-nameInput.addEventListener("keydown",e=>{
-  if(e.key==="Enter"){e.preventDefault();rollInput.focus();}
-});
-rollInput.addEventListener("keydown",e=>{
-  if(e.key==="Enter"){e.preventDefault();statusInput.focus();}
-});
-statusInput.addEventListener("keydown",e=>{
-  if(e.key==="Enter"){e.preventDefault();addAttendance();}
-});
-
+const STORAGE_KEY="attendance";
+let records=[];
+try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");records=Array.isArray(saved)?saved.filter(r=>r&&typeof r==="object"):[]}catch(_){records=[]}
+const nameInput=document.getElementById("name"),rollInput=document.getElementById("roll"),statusInput=document.getElementById("status"),sessionInput=document.getElementById("sessionName"),dateInput=document.getElementById("recordDate"),tableBody=document.getElementById("records"),emptyState=document.getElementById("emptyState");
+function localISODate(date=new Date()){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");return `${y}-${m}-${d}`}
+function displayDate(value){if(!value)return "";const parsed=/^\d{4}-\d{2}-\d{2}$/.test(value)?new Date(`${value}T00:00:00`):new Date(value);return Number.isNaN(parsed.getTime())?String(value):parsed.toLocaleDateString()}
+dateInput.value=localISODate();
+let toastTimer;
+document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("attendanceForm").addEventListener("submit",e=>{e.preventDefault();addAttendance()});
+nameInput.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();rollInput.focus()}});
+rollInput.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();statusInput.focus()}});
+statusInput.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addAttendance()}});
+function saveRecords(){localStorage.setItem(STORAGE_KEY,JSON.stringify(records))}
+function showToast(message){const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2300)}
+function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function render(){
-  const table=document.getElementById("records");
-  table.innerHTML="";
-  records.forEach((r,i)=>{
-    table.innerHTML+=`
-    <tr>
-      <td>${i+1}</td>
-      <td>${escapeHTML(r.name)}</td>
-      <td>${escapeHTML(r.roll)}</td>
-      <td class="${r.status==="Present"?"present":"absent"}">${r.status}</td>
-      <td>${r.date}</td>
-      <td><button class="delete-btn" onclick="deleteOne(${i})">Delete</button></td>
-    </tr>`;
-  });
+  tableBody.innerHTML="";
+  records.forEach((r,i)=>{const row=document.createElement("tr"),status=r.status==="Absent"?"Absent":"Present";row.innerHTML=`<td>${i+1}</td><td>${escapeHTML(r.name)}</td><td>${escapeHTML(r.roll)}</td><td><span class="status ${status.toLowerCase()}">${status}</span></td><td>${escapeHTML(r.date||"")}</td><td><button class="delete-btn" type="button" onclick="deleteOne(${i})" aria-label="Delete ${escapeHTML(r.name)}">Delete</button></td>`;tableBody.appendChild(row)});
+  emptyState.style.display=records.length?"none":"block";
+  const present=records.filter(r=>r.status==="Present").length,absent=records.length-present;
+  document.getElementById("totalCount").textContent=`${records.length} RECORD${records.length===1?"":"S"}`;
+  document.getElementById("totalStat").textContent=records.length;document.getElementById("presentStat").textContent=present;document.getElementById("absentStat").textContent=absent;
+  document.getElementById("sessionLabel").textContent=sessionInput.value.trim()||"Your session overview";
 }
-
 function addAttendance(){
-  const name=nameInput.value.trim();
-  const roll=rollInput.value.trim();
-  const status=statusInput.value;
-  if(!name||!roll)return alert("Fill all fields");
-
-  records.push({name,roll,status,date:new Date().toLocaleDateString()});
-  localStorage.setItem("attendance",JSON.stringify(records));
-
-  nameInput.value="";
-  rollInput.value="";
-  nameInput.focus();
-  render();
+  const name=nameInput.value.trim(),roll=rollInput.value.trim();
+  if(!name||!roll){showToast("Please enter both student name and roll number.");(!name?nameInput:rollInput).focus();return}
+  records.push({name,roll,status:statusInput.value,date:displayDate(dateInput.value)});saveRecords();
+  nameInput.value="";rollInput.value="";statusInput.value="Present";render();nameInput.focus();showToast("Attendance record added.");
 }
-
-function deleteOne(i){
-  records.splice(i,1);
-  localStorage.setItem("attendance",JSON.stringify(records));
-  render();
-}
-
-function clearAll(){
-  if(!confirm("Delete all records?"))return;
-  records=[];
-  localStorage.removeItem("attendance");
-  render();
-}
-
-/* PDF */
-function exportPDF(){
-  if(records.length===0){
-    alert("No data");
-    return;
-  }
-
-  const { jsPDF } = window.jspdf;
-  const doc = new jsPDF("p","mm","a4");
-
-  const sessionName = document.getElementById("sessionName").value || "Attendance Record";
-
-  const tableBody = records.map((r,i)=>[
-    i+1,
-    r.name,
-    r.roll,
-    r.status,
-    r.date
-  ]);
-
-  doc.autoTable({
-    head: [["Sr. No","Name","Roll","Status","Date"]],
-    body: tableBody,
-    startY: 45,
-    margin: { top: 40, left: 15, right: 15 },
-    theme: "grid",
-
-    headStyles: {
-      fillColor: [41, 78, 150],  // dark blue theme
-      textColor: 255,
-      fontStyle: "bold",
-      halign: "center"
-    },
-
-    styles: {
-      fontSize: 10,
-      halign: "center",
-      cellPadding: 4
-    },
-
-    alternateRowStyles: {
-      fillColor: [240, 242, 245]
-    },
-
-    didParseCell: function (data) {
-      if (data.section === "body" && data.column.index === 3) {
-        if (data.cell.raw === "Present") {
-          data.cell.styles.textColor = [34,197,94];
-          data.cell.styles.fontStyle = "bold";
-        }
-        if (data.cell.raw === "Absent") {
-          data.cell.styles.textColor = [239,68,68];
-          data.cell.styles.fontStyle = "bold";
-        }
-      }
-    },
-
-    didDrawPage: function () {
-
-      // Main Heading
-      doc.setFont("helvetica","bold");
-      doc.setFontSize(22);
-      doc.setTextColor(0,0,0);
-      doc.text("CupX Attendance System", 105, 18, { align: "center" });
-
-      // Session Name
-      doc.setFont("helvetica","bold");
-      doc.setFontSize(14);
-      doc.setTextColor(60,60,60);
-      doc.text(sessionName, 105, 28, { align: "center" });
-
-      // Decorative blue line under header
-      doc.setDrawColor(41,78,150);
-      doc.setLineWidth(0.8);
-      doc.line(15, 33, 195, 33);
-    }
+function deleteOne(i){if(!Number.isInteger(i)||i<0||i>=records.length)return;records.splice(i,1);saveRecords();render();showToast("Record deleted.")}
+function clearAll(){if(!records.length)return showToast("There are no records to clear.");if(!confirm("Delete all attendance records? This cannot be undone."))return;records=[];localStorage.removeItem(STORAGE_KEY);render();showToast("All records cleared.")}
+function getSessionName(){return sessionInput.value.trim()||"Attendance Record"}
+let cupxWatermarkPromise;
+function getCupXWatermark(){
+  if(!cupxWatermarkPromise)cupxWatermarkPromise=new Promise(resolve=>{
+    const img=new Image();img.crossOrigin="anonymous";img.onload=()=>{try{const canvas=document.createElement("canvas");canvas.width=img.naturalWidth||256;canvas.height=img.naturalHeight||256;const ctx=canvas.getContext("2d");ctx.drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL("image/png"))}catch(_){resolve(null)}};img.onerror=()=>resolve(null);img.src="https://cupx.in/favicon.svg";
   });
-
+  return cupxWatermarkPromise;
+}
+function drawTextWatermark(doc){doc.setFont("helvetica","bold");doc.setFontSize(44);doc.setTextColor(240,243,237);doc.text("CUPX",105,151,{align:"center"});}
+async function exportPDF(){
+  if(!records.length)return showToast("Add records before exporting.");
+  if(!window.jspdf||!window.jspdf.jsPDF)return showToast("PDF export library could not be loaded.");
+  const {jsPDF}=window.jspdf,doc=new jsPDF("p","mm","a4"),sessionName=getSessionName();
+  const watermark=await getCupXWatermark();
+  doc.autoTable({head:[["Sr. No","Name","Roll","Status","Date"]],body:records.map((r,i)=>[i+1,r.name,r.roll,r.status,r.date||""]),startY:42,margin:{top:40,left:15,right:15},theme:"grid",headStyles:{fillColor:[17,18,15],textColor:255,fontStyle:"bold",halign:"center"},styles:{fontSize:9,halign:"center",cellPadding:3.5,lineColor:[230,233,225]},alternateRowStyles:{fillColor:[246,248,243]},didParseCell(data){if(data.section==="body"&&data.column.index===3){data.cell.styles.textColor=data.cell.raw==="Present"?[39,139,50]:[196,71,61];data.cell.styles.fontStyle="bold"}},willDrawPage(){
+    if(watermark){try{doc.setGState(new doc.GState({opacity:0.055}));doc.addImage(watermark,"PNG",67,91,76,76);doc.setGState(new doc.GState({opacity:1}));}catch(_){drawTextWatermark(doc)}}
+    else drawTextWatermark(doc);
+  },didDrawPage(){doc.setFont("helvetica","bold");doc.setFontSize(19);doc.setTextColor(17,18,15);doc.text("CupX Attendance",105,17,{align:"center"});doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(95,98,89);doc.text(sessionName,105,25,{align:"center"});doc.setFontSize(9);doc.text(`Generated ${new Date().toLocaleDateString()}`,105,30,{align:"center"});doc.setDrawColor(66,208,69);doc.setLineWidth(1.1);doc.line(15,35,195,35)}});
   doc.save("cupx-attendance.pdf");
 }
-
-/* Excel */
 function exportExcel(){
-  if(records.length===0)return alert("No data");
-  const sessionName=document.getElementById("sessionName").value||"Attendance Record";
-
-  const wsData=[
-    ["CupX Attendance System"],
-    [sessionName],
-    ["Sr No","Name","Roll No","Status","Date"]
-  ];
-  records.forEach((r,i)=>wsData.push([i+1,r.name,r.roll,r.status,r.date]));
-
-  const ws=XLSX.utils.aoa_to_sheet(wsData);
-  ws["!merges"]=[
-    {s:{r:0,c:0},e:{r:0,c:4}},
-    {s:{r:1,c:0},e:{r:1,c:4}}
-  ];
-  ws["!cols"]=[
-    {wch:6},{wch:20},{wch:12},{wch:12},{wch:14}
-  ];
-
-  const wb=XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb,ws,"Attendance");
-  XLSX.writeFile(wb,"cupx-attendance.xlsx");
+  if(!records.length)return showToast("Add records before exporting.");if(!window.XLSX)return showToast("Excel export library could not be loaded.");
+  const data=[["CupX Attendance"],[getSessionName()],["Generated",new Date().toLocaleDateString()],["Sr. No","Name","Roll No","Status","Date"],...records.map((r,i)=>[i+1,r.name,r.roll,r.status,r.date||""])];
+  const sheet=XLSX.utils.aoa_to_sheet(data);sheet["!merges"]=[{s:{r:0,c:0},e:{r:0,c:4}},{s:{r:1,c:0},e:{r:1,c:4}}];sheet["!cols"]=[{wch:8},{wch:24},{wch:15},{wch:13},{wch:16}];
+  const workbook=XLSX.utils.book_new();XLSX.utils.book_append_sheet(workbook,sheet,"Attendance");XLSX.writeFile(workbook,"cupx-attendance.xlsx");
 }
-
-function escapeHTML(str){
-  return String(str)
-    .replace(/&/g,"&amp;")
-    .replace(/</g,"&lt;")
-    .replace(/>/g,"&gt;")
-    .replace(/"/g,"&quot;");
-}
-
+sessionInput.addEventListener("input",()=>{document.getElementById("sessionLabel").textContent=sessionInput.value.trim()||"Your session overview"});
 render();
 </script>
-
 </body>
 </html>
